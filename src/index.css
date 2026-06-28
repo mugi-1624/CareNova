@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden;
+    /* Deep 3D animated gradient mesh background */
+    background: 
+      radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+    background-color: #0f172a; /* Fallback for dark mode / premium look */
+    /* Wait, the app currently is light mode. The prompt asked for startup quality 2030, maybe a very light animated background is better. */
+    background: 
+      radial-gradient(circle at 15% 50%, rgba(207, 250, 254, 0.4), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(243, 232, 255, 0.4), transparent 25%),
+      radial-gradient(circle at 50% 80%, rgba(219, 234, 254, 0.4), transparent 25%);
+    background-color: #f8fafc;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphism 2.0 */
+  .glass {
+    @apply bg-white/60 backdrop-blur-xl border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:bg-white/70 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300;
+  }
+  
+  .glass-card {
+    @apply bg-white/60 backdrop-blur-xl border border-white/60 shadow-[0_8px_32px_rgb(0,0,0,0.04)] rounded-[24px] relative overflow-hidden;
+  }
+  
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass-nav {
+    @apply bg-white/40 backdrop-blur-2xl border-b border-white/40 shadow-sm z-50;
+  }
+
+  .glass-sidebar {
+    @apply bg-white/40 backdrop-blur-2xl border-r border-white/40 shadow-[4px_0_32px_rgb(0,0,0,0.02)];
+  }
+
+  /* 3D Micro animations - Stabilized */
+  .hover-lift {
+    @apply transition-all duration-300 ease-in-out hover:shadow-[0_12px_24px_rgb(0,0,0,0.06)];
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 ease-in-out hover:shadow-[0_0_20px_rgba(37,99,235,0.1)] hover:border-primary/10;
+  }
+
+  /* Beautiful Inputs */
+  .input-modern {
+    @apply w-full bg-white/60 backdrop-blur-sm border border-slate-200/80 rounded-xl px-4 py-3 outline-none transition-all duration-300 focus:ring-4 focus:ring-primary/10 focus:border-primary focus:bg-white placeholder-slate-400;
+  }
+
+  /* Ripple Effect Base */
+  .ripple-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-animation 0.6s linear;
+    background-color: rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+  }
+
+  /* Animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+  }
+
+  .animate-float-slow {
+    animation: float-slow 8s ease-in-out infinite;
+  }
+  
+  @keyframes ripple-animation {
+    to {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  /* Scrollbar styling for premium feel */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
